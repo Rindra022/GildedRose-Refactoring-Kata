@@ -26,7 +26,10 @@ final class GoldenMasterTest extends TestCase
         /** @var array{totals: array{scenarios: int, dayStates: int}, scenarios: list<array{kind: string, name: string, initial: array{sellIn: int, quality: int}, days: list<array{sellIn: int, quality: int}>}>} $fixture */
         $fixture = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
 
-        $this->assertSame(['scenarios' => 1230, 'dayStates' => 3690], $fixture['totals']);
+        $this->assertSame([
+            'scenarios' => 1230,
+            'dayStates' => 3690,
+        ], $fixture['totals']);
 
         $failures = [];
         $checkedDayStates = 0;

@@ -21,8 +21,8 @@ final class ItemUpdaterFactory
             return new SulfurasUpdater();
         }
         if (str_starts_with($item->name, ItemName::CONJURED_PREFIX)) {
-            return new ConjuredItemUpdater();
+            return new DegradingItemUpdater(DegradingItemUpdater::CONJURED_DEGRADATION_RATE);
         }
-        return new DegradingItemUpdater();
+        return new DegradingItemUpdater(DegradingItemUpdater::NORMAL_DEGRADATION_RATE);
     }
 }

@@ -7,6 +7,7 @@ namespace GildedRose;
 final class Quality
 {
     public const MIN = 0;
+
     public const MAX = 50;
 
     public static function increase(Item $item, int $amount = 1): void
