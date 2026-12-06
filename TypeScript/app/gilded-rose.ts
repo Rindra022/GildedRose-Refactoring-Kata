@@ -20,6 +20,12 @@ export class Item {
   }
 }
 
+enum ItemType {
+  AgedBrie,
+  BackstagePass,
+  Normal,
+}
+
 export class GildedRose {
   items: Array<Item>;
 
@@ -29,44 +35,66 @@ export class GildedRose {
 
   updateQuality() {
     for (const item of this.items) {
-      if (!this.isAgedBrie(item) && !this.isBackstagePass(item)) {
-        if (item.quality > MIN_QUALITY) {
-          if (!this.isSulfuras(item)) {
-            this.decreaseQuality(item);
-          }
-        }
-      } else {
-        this.increaseQuality(item);
-        if (this.isBackstagePass(item)) {
-          if (item.sellIn < BACKSTAGE_DOUBLE_INCREASE_THRESHOLD) {
-            this.increaseQuality(item);
-          }
-          if (item.sellIn < BACKSTAGE_TRIPLE_INCREASE_THRESHOLD) {
-            this.increaseQuality(item);
-          }
-        }
+      if (this.isSulfuras(item)) {
+        continue;
       }
-      if (!this.isSulfuras(item)) {
-        item.sellIn = item.sellIn - 1;
-      }
+
+      this.updateQualityForToday(item);
+      this.updateSellIn(item);
       if (this.isExpired(item)) {
-        if (!this.isAgedBrie(item)) {
-          if (!this.isBackstagePass(item)) {
-            if (item.quality > MIN_QUALITY) {
-              if (!this.isSulfuras(item)) {
-                this.decreaseQuality(item);
-              }
-            }
-          } else {
-            item.quality = 0;
-          }
-        } else {
-          this.increaseQuality(item);
-        }
+        this.updateQualityAfterExpiration(item);
       }
     }
 
     return this.items;
+  }
+
+  private updateQualityForToday(item: Item): void {
+    switch (this.typeOf(item)) {
+      case ItemType.AgedBrie:
+        this.increaseQuality(item);
+        break;
+      case ItemType.BackstagePass:
+        this.increaseQuality(item);
+        if (item.sellIn < BACKSTAGE_DOUBLE_INCREASE_THRESHOLD) {
+          this.increaseQuality(item);
+        }
+        if (item.sellIn < BACKSTAGE_TRIPLE_INCREASE_THRESHOLD) {
+          this.increaseQuality(item);
+        }
+        break;
+      case ItemType.Normal:
+        this.decreaseQuality(item);
+        break;
+    }
+  }
+
+  private updateSellIn(item: Item): void {
+    item.sellIn = item.sellIn - 1;
+  }
+
+  private updateQualityAfterExpiration(item: Item): void {
+    switch (this.typeOf(item)) {
+      case ItemType.AgedBrie:
+        this.increaseQuality(item);
+        break;
+      case ItemType.BackstagePass:
+        item.quality = 0;
+        break;
+      case ItemType.Normal:
+        this.decreaseQuality(item);
+        break;
+    }
+  }
+
+  private typeOf(item: Item): ItemType {
+    if (this.isAgedBrie(item)) {
+      return ItemType.AgedBrie;
+    }
+    if (this.isBackstagePass(item)) {
+      return ItemType.BackstagePass;
+    }
+    return ItemType.Normal;
   }
 
   private increaseQuality(item: Item): void {
