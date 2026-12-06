@@ -1,8 +1,9 @@
 import { AgedBrieUpdater } from './aged-brie-updater';
 import { BackstagePassUpdater } from './backstage-pass-updater';
+import { ConjuredItemUpdater } from './conjured-item-updater';
 import { DegradingItemUpdater } from './degrading-item-updater';
 import { Item } from './item';
-import { AGED_BRIE, BACKSTAGE_PASSES, SULFURAS } from './item-names';
+import { AGED_BRIE, BACKSTAGE_PASSES, CONJURED_PREFIX, SULFURAS } from './item-names';
 import { ItemUpdater } from './item-updater';
 import { SulfurasUpdater } from './sulfuras-updater';
 
@@ -16,6 +17,9 @@ export class ItemUpdaterFactory {
     }
     if (item.name === SULFURAS) {
       return new SulfurasUpdater();
+    }
+    if (item.name.indexOf(CONJURED_PREFIX) === 0) {
+      return new ConjuredItemUpdater();
     }
     return new DegradingItemUpdater();
   }

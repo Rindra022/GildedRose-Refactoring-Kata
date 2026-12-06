@@ -127,14 +127,14 @@ describe('Gilded Rose characterization', () => {
     expect(item.sellIn).toBe(14);
   });
 
-  it('still treats Conjured items like normal items', () => {
-    // The Conjured rule is not implemented yet: this test freezes the current
-    // (incorrect) behaviour so that Step 5 changes it on purpose.
-    const item = new Item('Conjured Mana Cake', 3, 6);
+  it('keeps a normal item at zero quality after its sell date', () => {
+    // The only characterization test replaced by Step 5: Conjured items used
+    // to behave like normal items, and that behaviour is changed on purpose.
+    const item = new Item('+5 Dexterity Vest', -1, 0);
 
     new GildedRose([item]).updateQuality();
 
-    expect(item).toMatchObject({ sellIn: 2, quality: 5 });
+    expect(item).toMatchObject({ sellIn: -2, quality: 0 });
   });
 
   it('updates every item in the inventory', () => {
