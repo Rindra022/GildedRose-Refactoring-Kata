@@ -20,6 +20,9 @@ final class ItemUpdaterFactory
         if ($item->name === ItemName::SULFURAS) {
             return new SulfurasUpdater();
         }
+        if (str_starts_with($item->name, ItemName::CONJURED_PREFIX)) {
+            return new ConjuredItemUpdater();
+        }
         return new DegradingItemUpdater();
     }
 }
